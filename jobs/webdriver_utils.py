@@ -36,13 +36,13 @@ def get_chrome_version():
                 r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
                 os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")
             ]
-            
+            escaped_path = path.replace("\\", "\\\\")
             for path in chrome_paths:
                 if os.path.exists(path):
                     try:
                         # Try using registry/wmic to get version
                         output = subprocess.check_output(
-                            ['wmic', 'datafile', 'where', f'name="{path.replace("\\", "\\\\")}"', 'get', 'Version', '/value'],
+                            [ 'wmic','datafile', 'where',f'name="{escaped_path}"','get','Version','/value'],
                             stderr=subprocess.STDOUT
                         )
                         version_str = output.decode('utf-8').strip()
